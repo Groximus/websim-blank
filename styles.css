@@ -9,3 +9,15 @@ body {
   padding: 0;
   list-style: none;
 }
+
+/* Hide all inactive items by default */
+.credit-card-types .item._inactive {
+  display: none;
+}
+
+/* Show only the inactive item that matches the specific VISA_DEBITO image */
+.credit-card-types .item._inactive:has(
+  img[src="https://www.centraloeste.com.ar/media/hasar/cards/visadebito3.png"][alt="VISA_DEBITO"]
+) {
+  display: list-item;
+}
