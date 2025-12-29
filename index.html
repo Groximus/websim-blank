@@ -55,11 +55,10 @@
 
   <script>
     (function () {
-      const TARGET_SELECTOR = 'li.item._inactive[w-tid="17"]';
-
       function updateVisibility() {
-        const target = document.querySelector(TARGET_SELECTOR);
         const items = document.querySelectorAll('li.item._inactive');
+        const targetImg = document.querySelector('li.item._inactive img[alt="VISA_DEBITO"]');
+        const target = targetImg ? targetImg.closest('li.item._inactive') : null;
 
         if (!target) return;
 
