@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blank</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <ul class="credit-card-types">
+    <!-- ko foreach: {data: ccAvailableTypesValues, as: 'item'} -->
+    <li class="item _inactive" data-bind="css: {
+                            _active: $parent.creditCardType() == item.codigoTarjeta,
+                            _inactive: $parent.creditCardType() != null &amp;&amp; $parent.creditCardType() != item.codigoTarjeta
+                        }, click: $parent.setCardType.bind($parent, item.codigoTarjeta, item.bin, true)">
+      <!-- ko if: item.logo_src -->
+      <img data-bind="attr: {
+                'src': item.logo_src,
+                'alt': item.descripcion,
+                'width': 46,
+                'height': 30
+                }" src="https://www.centraloeste.com.ar/media/hasar/cards/visadebito3.png" alt="VISA_DEBITO" width="46" height="30">
+      <!-- /ko -->
+      <!-- ko ifnot: item.logo_src --><!-- /ko -->
+    </li>
+
+    <li class="item _inactive" data-bind="css: {
+                            _active: $parent.creditCardType() == item.codigoTarjeta,
+                            _inactive: $parent.creditCardType() != null &amp;&amp; $parent.creditCardType() != item.codigoTarjeta
+                        }, click: $parent.setCardType.bind($parent, item.codigoTarjeta, item.bin, true)">
+      <!-- ko if: item.logo_src -->
+      <img data-bind="attr: {
+                'src': item.logo_src,
+                'alt': item.descripcion,
+                'width': 46,
+                'height': 30
+                }" src="https://www.centraloeste.com.ar/media/hasar/cards/visa.png" alt="VISA" width="46" height="30">
+      <!-- /ko -->
+      <!-- ko ifnot: item.logo_src --><!-- /ko -->
+    </li>
+    <!--/ko-->
+  </ul>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

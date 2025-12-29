@@ -1,0 +1,11 @@
+/* Intentionally minimal to keep the page visually "blank" */
+body {
+  margin: 0;
+  background: #ffffff;
+}
+
+.credit-card-types {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
