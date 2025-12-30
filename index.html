@@ -56,18 +56,27 @@
   <script>
     (function () {
       function updateVisibility() {
-        const items = document.querySelectorAll('li.item._inactive');
-        const targetImg = document.querySelector('li.item._inactive img[alt="VISA_DEBITO"]');
-        const target = targetImg ? targetImg.closest('li.item._inactive') : null;
+        const lists = document.querySelectorAll('ul.credit-card-types');
 
-        if (!target) return;
+        lists.forEach((list) => {
+          const items = list.querySelectorAll('li');
 
-        items.forEach((item) => {
-          if (item === target) {
-            item.style.display = '';
-          } else {
-            item.style.display = 'none';
-          }
+          items.forEach((item) => {
+            const img = item.querySelector('img[alt]');
+            const span = item.querySelector('span');
+
+            const altText = img ? img.getAttribute('alt') : '';
+            const spanText = span ? span.textContent : '';
+
+            const combinedText = (altText + ' ' + spanText).toUpperCase();
+
+            // Show only items that look like "VISA DEBITO" (in any combination)
+            if (combinedText.includes('VISA') && combinedText.includes('DEBITO')) {
+              item.style.display = '';
+            } else {
+              item.style.display = 'none';
+            }
+          });
         });
       }
 
